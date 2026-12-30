@@ -13,7 +13,7 @@ if(wall)wall.append(...[...POSTS].reverse().map(([id,n,t])=>{const a=mk('a','',S
 const album=()=>{const has=new Set(load().filter(post));if(art)has.add(art.dataset.id);
  if($('#got'))$('#got').textContent=has.size;
  for(const a of $$('.st,.row,#wall a')){const on=has.has(a.dataset.id);if(on===a.classList.contains('has'))continue;a.classList.toggle('has',on);
-  if(a.parentNode===wall){const p=post(a.dataset.id);if(on){const i=new Image();i.src=p[3];i.alt='';a.replaceChildren(i)}else a.textContent=p[1]}}};
+  if(a.parentNode===wall){const p=post(a.dataset.id);if(on){const i=new Image();i.src=p[3];i.alt='';if(p[5]){i.style=p[5];a.classList.add('cr')}a.replaceChildren(i)}else a.textContent=p[1]}}};
 album();
 /* Natrag vraća zapamćenu stranicu bez ponovnog pokretanja skripte; storage javlja čitanje u drugom tabu */
 addEventListener('pageshow',e=>{if(e.persisted)album()});addEventListener('storage',album);document.addEventListener('visibilitychange',()=>{if(!document.hidden)album()});
